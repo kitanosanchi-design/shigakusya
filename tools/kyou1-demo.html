@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日の1つ デモ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+/* 至學舎 HP にそろえた色：和紙の地・墨の文字・藍を一色 */
+:root{
+  --paper:#f4f2eb; --surface:#fbfaf6; --ink:#242a2e; --muted:#687176; --line:#d9d6cc;
+  --ai:#293f70; --ai-soft:#e9edf4;
+  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--f-body);overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage.land{flex-direction:row}
+#stage.port{flex-direction:column}
+#stage.port #cap{order:-1;justify-content:flex-start}
+#stage.port #dots{display:none}
+#phoneBox{position:relative;flex:none}
+#phone{position:absolute;left:0;top:0;width:414px;height:868px;transform-origin:0 0;
+  background:#1b2024;border-radius:56px;padding:12px;box-shadow:0 30px 60px rgba(36,42,46,.18),0 0 0 1px rgba(0,0,0,.25)}
+#screen{position:relative;width:390px;height:844px;border-radius:44px;overflow:hidden;background:#f5f7fa}
+#status{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;
+  font:600 14px -apple-system,"Noto Sans CJK JP",sans-serif;color:#1d2630;background:#f5f7fa}
+#status i{display:inline-block;width:22px;height:11px;border:1.5px solid #1d2630;border-radius:3px;position:relative}
+#status i::after{content:"";position:absolute;left:1.5px;top:1.5px;width:14px;height:5px;background:#1d2630;border-radius:1px}
+#scr{display:block;width:390px;height:812px;border:0;background:#f5f7fa}
+#over{position:absolute;left:0;top:32px;width:390px;height:812px;overflow:hidden}
+#finger{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
+  background:rgba(41,63,112,.28);border:3px solid rgba(255,255,255,.95);box-shadow:0 2px 10px rgba(0,0,0,.25);opacity:0}
+#ripple{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid rgba(41,63,112,.6);opacity:0}
+.hl{position:absolute;border:3px solid #e0a100;border-radius:18px;box-shadow:0 0 0 6px rgba(224,161,0,.18);opacity:0}
+#jump{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--paper);opacity:0}
+#jump div{text-align:center;font-family:var(--f-display);color:var(--ai)}
+#jump b{display:block;font-size:56px;font-weight:800;letter-spacing:.12em}
+#jump b{margin-bottom:.35em}
+#jump span{font-size:20px;color:var(--muted);font-family:var(--f-body)}
+
+#cap{flex:none;display:flex;flex-direction:column;justify-content:center}
+.kicker{font-size:var(--k);letter-spacing:.14em;color:var(--muted);margin:0 0 .9em;display:flex;align-items:center;gap:.7em}
+.kicker::before{content:"";width:2.2em;height:1px;background:var(--line)}
+#capBody{will-change:transform,opacity}
+#capMark{font-family:var(--f-display);font-weight:800;color:var(--ai);font-size:var(--m);line-height:1;margin:0 0 .25em}
+#capT{font-family:var(--f-display);font-weight:800;font-size:var(--t);line-height:1.45;letter-spacing:.06em;margin:0 0 .7em;text-wrap:balance}
+.ex{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif}
+#capS{font-size:var(--s);line-height:1.9;color:var(--muted);margin:0;letter-spacing:.02em}
+#dots{display:flex;gap:.6em;margin-top:2.2em;font-size:var(--k)}
+#dots i{width:.7em;height:.7em;border-radius:50%;background:var(--line)}
+#dots i.on{background:var(--ai)}
+
+#title{position:fixed;inset:0;background:var(--paper);display:flex;align-items:center;justify-content:center;text-align:center;z-index:5}
+#title .in{padding:0 24px}
+#title .k{font-size:var(--tk);letter-spacing:.3em;color:var(--muted);margin:0 0 1.2em}
+#title h1{font-family:var(--f-display);font-weight:800;font-size:var(--th);letter-spacing:.16em;margin:0;line-height:1.2;color:var(--ink)}
+#title .rule{width:3em;height:2px;background:var(--ai);margin:.9em auto 1em;font-size:var(--tl)}
+#title p{font-family:var(--f-display);font-weight:700;font-size:var(--tl);line-height:1.8;letter-spacing:.08em;margin:0}
+#title .s{font-family:var(--f-body);font-size:var(--tk);color:var(--muted);letter-spacing:.14em;margin-top:2.2em}
+#replay{position:fixed;right:12px;bottom:10px;z-index:6;font:12px var(--f-body);color:var(--muted);background:none;border:1px solid var(--line);border-radius:99px;padding:4px 12px;cursor:pointer}
+#backhp{position:fixed;left:12px;bottom:10px;z-index:6;font:12px var(--f-body);color:var(--ai);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:4px 12px;text-decoration:none}
+body.rec #replay,body.rec #backhp{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="phoneBox">
+    <div id="phone"><div id="screen">
+      <div id="status"><span>19:00</span><i></i></div>
+      <iframe id="scr" title="今日の1つ（デモ）" scrolling="no"></iframe>
+      <div id="over"><div class="hl" id="hl"></div><div id="ripple"></div><div id="finger"></div><div id="jump"><div><b id="jumpB"></b><span id="jumpS"></span></div></div></div>
+    </div></div>
+  </div>
+  <div id="cap">
+    <div class="kicker">今日の1つ　勉強ナビゲーションアプリ</div>
+    <div id="capBody"><div id="capMark"></div><h2 id="capT"></h2><p id="capS"></p></div>
+    <div id="dots"></div>
+  </div>
+</div>
+<div id="title"><div class="in" id="titleIn"></div></div>
+<a id="backhp" href="../index.html#sample">← 至學舎のHPへ戻る</a>
+<button id="replay" type="button">はじめから</button>
+
+<script>
+const APP = "<!doctype html>\n<html lang=\"ja\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<title>今日の1つ<\/title>\n<meta name=\"theme-color\" content=\"#1f5f9e\">\n<style>\n:root{--blue:#1f5f9e;--blue2:#e8f0fa;--yellow:#f4c542;--green:#2e9d5b;--green2:#e6f5ec;--red:#d64545;--red2:#fbeaea;--amber:#c98a00;--amber2:#fdf4dc;--ink:#1d2630;--sub:#5b6875;--line:#dde3ea;--bg:#f5f7fa;--card:#fff}\n*{box-sizing:border-box}\nhtml{scrollbar-width:none}::-webkit-scrollbar{display:none}\nbody{-webkit-user-select:none;user-select:none}\nhtml,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,\"Hiragino Sans\",\"Noto Sans JP\",sans-serif;font-size:16px;line-height:1.6}\n#app{max-width:520px;margin:0 auto;padding:0 16px 96px}\nbutton{font:inherit;cursor:pointer}\n.top{padding:18px 0 8px;display:flex;justify-content:space-between;align-items:baseline}\n.top .date{font-size:22px;font-weight:700}\n.top .term{font-size:13px;color:var(--sub)}\nh2{font-size:20px;margin:18px 0 8px}\nh3{font-size:17px;margin:0 0 6px}\n.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}\n.main{border:2px solid var(--blue);box-shadow:0 4px 14px rgba(31,95,158,.12)}\n.tag{display:inline-block;font-size:13px;color:var(--blue);background:var(--blue2);border-radius:99px;padding:2px 10px}\n.ttl{font-size:22px;font-weight:700;margin:8px 0 2px}\n.note{color:var(--sub);font-size:14px}\n.min{font-size:14px;margin:6px 0 12px}\n.btn{display:block;width:100%;text-align:center;border:none;border-radius:12px;padding:14px;font-size:18px;font-weight:700;text-decoration:none;margin-top:8px}\n.btn.done{background:var(--blue);color:#fff}\n.btn.open{background:var(--blue2);color:var(--blue)}\n.btn.sub{background:#fff;color:var(--blue);border:2px solid var(--blue);font-size:16px;padding:11px}\n.btn.ghost{background:none;color:var(--sub);font-size:14px;font-weight:400;padding:8px}\n.btn:disabled{opacity:.4}\n.dl{display:flex;justify-content:space-between;align-items:center;gap:8px}\n.big{font-size:26px;font-weight:700}\n.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0}\n.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}\n.chip{display:inline-block;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700}\n.chip.green{background:var(--green2);color:var(--green)}\n.chip.yellow{background:var(--amber2);color:var(--amber)}\n.chip.red{background:var(--red2);color:var(--red)}\n.banner{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px;position:relative}\n.banner.red{background:var(--red2);color:#8a2323}\n.banner.soft{background:var(--blue2);color:#16416b;padding-right:40px}\n.banner .x{position:absolute;right:6px;top:6px;border:none;background:none;font-size:18px;color:inherit;padding:4px 8px}\n.muted{color:var(--sub);font-size:14px}\n.week{display:flex;justify-content:space-between;margin:8px 0}\n.week div{flex:1;text-align:center;font-size:13px;color:var(--sub)}\n.week b{display:block;margin:4px auto 0;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:#fff}\n.week b.on{background:var(--blue);border-color:var(--blue)}\n.week b.today{border-color:var(--blue)}\n.day{padding:10px 0;border-top:1px solid var(--line)}\n.day:first-child{border-top:none}\n.day .d{font-weight:700;font-size:15px}\n.day ul{margin:4px 0 0;padding-left:20px;font-size:15px}\n.day li.ok{color:var(--sub);text-decoration:line-through}\n.rep{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}\n.rep .n{width:72px;font-weight:700;white-space:nowrap}\n.rep .due{width:64px;color:var(--sub);font-size:13px;white-space:nowrap}\n.rep .st{flex:1;text-align:right;white-space:nowrap;font-size:14px}\n.rep button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px;font-size:13px;color:var(--blue)}\n.ok{color:var(--green);font-weight:700}\n.ng{color:var(--red);font-weight:700}\nnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}\nnav button{flex:1;max-width:130px;border:none;background:none;padding:10px 0 12px;font-size:14px;color:var(--sub)}\nnav button span{display:block;font-size:20px;line-height:1.2}\nnav button.on{color:var(--blue);font-weight:700}\n.step{font-size:13px;color:var(--blue);font-weight:700;margin-top:18px}\nlabel.pick{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;margin:8px 0;font-size:17px}\nlabel.pick.on{border-color:var(--blue);background:var(--blue2)}\nlabel.pick input{width:22px;height:22px}\n.row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}\n.row:first-of-type{border-top:none}\n.row .n{width:84px;font-weight:700}\n.row input[type=date]{flex:1;font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;min-width:0}\n.row label{font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:4px}\n.other{display:flex;gap:8px;margin-top:8px}\n.other input,.other select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;min-width:0}\n.other input{flex:1}\n.other button{border:none;background:var(--blue);color:#fff;border-radius:10px;padding:0 14px;font-weight:700}\n.del{border:none;background:none;color:var(--red);font-size:14px}\n.wd{display:flex;gap:6px;margin:8px 0}\n.wd button{flex:1;aspect-ratio:1;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:16px;font-weight:700;color:var(--sub);padding:0}\n.wd button.on{background:var(--blue);border-color:var(--blue);color:#fff}\n.mins{display:flex;gap:8px}\n.mins button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 0;font-size:16px;font-weight:700;color:var(--sub)}\n.mins button.on{border-color:var(--blue);background:var(--blue2);color:var(--blue)}\n.shade{position:fixed;inset:0;background:rgba(20,30,40,.45);display:flex;align-items:flex-end;justify-content:center;z-index:10}\n.sheet{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));text-align:center}\n.feel{display:flex;gap:8px;margin-top:8px}\n.feel button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;font-size:14px}\n.feel button span{display:block;font-size:26px}\n.tip{background:var(--amber2);border-radius:12px;padding:12px;text-align:left;font-size:15px;margin-top:10px}\n<\/style>\n<\/head>\n<body>\n<div id=\"app\"><\/div>\n<nav id=\"nav\"><\/nav>\n<script>\n/* =========================================================\n   先生が直すところ（CONFIG）\n   - 日付・レポートの回数・なっとくの回との対応は「仮」です。\n     学習の手引きを見て直してください。\n   - 動作確認：URL の末尾に ?today=2026-11-01 のように付けると、\n     その日として表示します（生徒には知らせなくてよい）。\n   ========================================================= */\nconst CONFIG = {\n  termName: '2026年度 後期',\n  bufferDays: 2, // 締切の何日前に出し終える計画にするか（郵送の日数ぶん）\n  subjects: {\n    math2: {\n      name: '数学Ⅱ', short: '数Ⅱ', app: 'なっとく数Ⅱ',\n      url: 'https://kitanosanchi-design.github.io/kajyo/',\n      lessonMin: 30,\n      titles: {14:'平均変化率→微分係数',15:'導関数',16:'接線',17:'増減と極値',18:'最大最小',19:'不定積分',20:'定積分と面積'},\n      reports: [ // 仮\n        {no:1, due:'2026-11-06', lessons:[14]},\n        {no:2, due:'2026-11-20', lessons:[15]},\n        {no:3, due:'2026-12-04', lessons:[16]},\n        {no:4, due:'2026-12-18', lessons:[17]},\n        {no:5, due:'2027-01-15', lessons:[18]},\n        {no:6, due:'2027-01-29', lessons:[19,20]}\n      ]\n    },\n    eng2: {\n      name: '英語コミュニケーションⅡ', short: '英コミュⅡ', app: 'なっとく英語Ⅱ',\n      url: '', // 公開したら URL を入れる（空なら「開く」ボタンは出ない）\n      lessonMin: 30,\n      titles: {9:'if節「〜かどうか」',10:'関係代名詞の復習',11:'関係副詞 where・when',12:'関係副詞 why・how',13:'知覚動詞',14:'使役動詞',15:'分詞（名詞を説明）',16:'分詞構文'},\n      reports: [ // 仮\n        {no:1, due:'2026-11-06', lessons:[9]},\n        {no:2, due:'2026-11-20', lessons:[10]},\n        {no:3, due:'2026-12-04', lessons:[11,12]},\n        {no:4, due:'2026-12-18', lessons:[13]},\n        {no:5, due:'2027-01-15', lessons:[14]},\n        {no:6, due:'2027-01-29', lessons:[15,16]}\n      ]\n    }\n  },\n  otherDues: ['2026-11-06','2026-11-20','2026-12-04','2026-12-18','2027-01-15','2027-01-29'] // ほかの科目の仮の締切\n};\n\n/* ---------- 日付 ---------- */\nconst W = '日月火水木金土';\nconst pad = n => String(n).padStart(2,'0');\nconst ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());\nconst parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };\nconst addDays = (s,n) => { const d = parse(s); d.setDate(d.getDate()+n); return ymd(d); };\nconst diffDays = (a,b) => Math.round((parse(b)-parse(a))/86400000);\nconst fmt = s => { const d = parse(s); return (d.getMonth()+1)+'/'+d.getDate()+'('+W[d.getDay()]+')'; };\nconst fmtLong = s => { const d = parse(s); return (d.getMonth()+1)+'月'+d.getDate()+'日('+W[d.getDay()]+')'; };\nconst esc = s => String(s).replace(/[&<>\"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\nfunction todayStr(){ try{ if(parent && parent.DEMO_TODAY) return parent.DEMO_TODAY; }catch(e){} return ymd(new Date()); }\nlet TODAY = todayStr();\n\n/* ---------- 保存 ---------- */\nconst KEY = 'kyou1.v1';\nconst fresh = () => ({v:1, setup:false, subs:[], days:[1,2,3,4,5], minutes:30, done:{}, planLog:{}, notice:{}});\nlet S;\nS = fresh(); // デモ：保存しない\nfunction save(){}\n\n/* ---------- 科目・レポート・タスク ---------- */\nfunction makeSub(key){\n  const c = CONFIG.subjects[key];\n  return {id:key, key, name:c.name, reports:c.reports.map(r => ({no:r.no, due:r.due, submitted:false}))};\n}\nfunction makeOther(name, count){\n  const reps = [];\n  for(let i=0;i<count;i++){\n    const due = CONFIG.otherDues[i] || addDays(reps.length ? reps[reps.length-1].due : TODAY, 14);\n    reps.push({no:i+1, due, submitted:false});\n  }\n  return {id:'o'+Date.now().toString(36), key:'other', name, reports:reps};\n}\nconst shortName = s => CONFIG.subjects[s.key] ? CONFIG.subjects[s.key].short : s.name;\n\nfunction reportTasks(sub, rep){\n  const base = sub.id+'-r'+rep.no, T = [], c = CONFIG.subjects[sub.key];\n  if(c){\n    const cr = c.reports.find(r => r.no === rep.no);\n    (cr ? cr.lessons : []).forEach(l => T.push({id:base+'-L'+l, kind:'lesson', label:c.app+' 第'+l+'回', note:c.titles[l]||'', min:c.lessonMin, url:c.url, app:c.app}));\n  } else {\n    T.push({id:base+'-read', kind:'read', label:'教科書・学習書を読む', note:'レポート'+rep.no+'のところ', min:20});\n  }\n  T.push({id:base+'-a', kind:'rep', label:'レポート'+rep.no+'（前半）', note:'わかるところから書く', min:20});\n  T.push({id:base+'-b', kind:'rep', label:'レポート'+rep.no+'（後半）', note:'最後に見直す', min:20});\n  T.push({id:base+'-s', kind:'submit', label:'レポート'+rep.no+'を出す', note:'郵送・持参', min:5});\n  T.forEach((t,i) => { t.sub = sub; t.rep = rep; t.seq = i; });\n  return T;\n}\nfunction allTasks(){\n  const out = [];\n  S.subs.forEach((s,si) => s.reports.forEach(r => reportTasks(s,r).forEach(t => { t.si = si; out.push(t); })));\n  return out;\n}\nconst isDone = t => t.rep.submitted || !!S.done[t.id];\nconst reportsList = () => S.subs.flatMap(s => s.reports.map(r => ({sub:s, rep:r})));\n\n/* ---------- 計画（締切から逆算） ---------- */\nfunction plan(today){\n  const undone = allTasks().filter(t => !isDone(t)).map(t => {\n    let tg = addDays(t.rep.due, -CONFIG.bufferDays);\n    t.overdue = t.rep.due < today;\n    if(tg < today) tg = t.overdue ? today : t.rep.due;\n    t.target = tg;\n    return t;\n  });\n  undone.sort((a,b) => a.target<b.target?-1 : a.target>b.target?1 : a.rep.due<b.rep.due?-1 : a.rep.due>b.rep.due?1 : (a.seq-b.seq) || (a.si-b.si));\n  const days = S.days.length ? S.days : [0,1,2,3,4,5,6];\n  const isStudy = d => days.includes(parse(d).getDay());\n  const usedToday = allTasks().filter(t => S.done[t.id] && S.done[t.id].date === today).reduce((a,t) => a+t.min, 0);\n  let cap = S.minutes, res;\n  for(; cap <= 300; cap += 5){ res = greedy(undone, today, cap, isStudy, usedToday); if(!res.late) break; }\n  if(cap > 300){ cap = 300; res = greedy(undone, today, cap, isStudy, usedToday); }\n  const overdueReps = reportsList().filter(x => !x.rep.submitted && x.rep.due < today);\n  const ratio = cap / S.minutes;\n  const pace = overdueReps.length || ratio > 1.5 ? 'red' : ratio > 1 ? 'yellow' : 'green';\n  return {sched:res.sched, list:undone, cap, pace, overdueReps, isStudy, late:res.late};\n}\nfunction greedy(tasks, today, cap, isStudy, usedToday){\n  const sched = {}; let d = today, used = usedToday, late = false, guard = 0;\n  const next = () => { do{ d = addDays(d,1); guard++; } while(!isStudy(d) && guard < 3000); used = 0; };\n  if(!isStudy(d)) next();\n  for(const t of tasks){\n    if(!(used === 0 || used + t.min <= cap)) next();\n    (sched[d] = sched[d] || []).push(t); t.day = d; used += t.min;\n    if(!t.overdue && d > t.target) late = true;\n  }\n  return {sched, late};\n}\n\n/* ---------- 画面の状態 ---------- */\nconst ui = {tab:'today', extra:false, sheet:null, step:0, editing:false};\nif(!S.setup) ui.step = 1;\n\nconst CHEERS = ['1つやった。それが今日の勝ち。','コツコツがいちばん強い。','この調子！','きのうの自分より1歩先へ。','続けたぶんだけ、あとが楽になる。','えらい。ほんとうに。','今日もちゃんと進んだね。'];\nconst pickCheer = id => CHEERS[[...id].reduce((a,c) => a + c.charCodeAt(0), 0) % CHEERS.length];\n\nfunction weekDates(today){\n  const d = parse(today), off = (d.getDay()+6)%7, mon = addDays(today, -off);\n  return [0,1,2,3,4,5,6].map(i => addDays(mon, i));\n}\nfunction doneDates(){ const set = new Set(); Object.values(S.done).forEach(v => v && v.date && set.add(v.date)); return set; }\nfunction weekStrip(today){\n  const dd = doneDates();\n  return '<div class=\"week\">' + weekDates(today).map(d =>\n    `<div>${W[parse(d).getDay()]}<b class=\"${dd.has(d)?'on':''} ${d===today?'today':''}\"><\/b><\/div>`).join('') + '<\/div>';\n}\nfunction paceChip(P){\n  const t = P.pace === 'green' ? '締切に間に合うペース' : P.pace === 'yellow' ? '少しいそごう' : 'このままだと間に合わない';\n  return `<span class=\"chip ${P.pace}\">${t}<\/span>`;\n}\n\n/* ---------- 今日 ---------- */\nfunction logPlan(P){\n  const todays = (P.sched[TODAY] || []).map(t => t.id);\n  if(!S.planLog[TODAY] && todays.length){\n    S.planLog[TODAY] = todays;\n    const keep = addDays(TODAY, -60);\n    Object.keys(S.planLog).forEach(k => { if(k < keep) delete S.planLog[k]; });\n    save();\n  }\n}\nfunction missedInfo(){\n  if(S.notice[TODAY]) return null;\n  const past = [...doneDates(), ...Object.keys(S.planLog)].filter(d => d < TODAY).sort();\n  if(!past.length) return null;\n  const last = past[past.length-1];\n  const days = S.days.length ? S.days : [0,1,2,3,4,5,6];\n  let n = 0;\n  for(let d = addDays(last,1); d < TODAY; d = addDays(d,1)) if(days.includes(parse(d).getDay())) n++;\n  const map = {}; allTasks().forEach(t => map[t.id] = t);\n  if(S.planLog[last] && S.planLog[last].some(id => map[id] && !isDone(map[id]))) n++;\n  return n ? {n} : null;\n}\nfunction taskCard(t, main){\n  const open = t.url ? `<a class=\"btn open\" href=\"${esc(t.url)}\" target=\"_blank\" rel=\"noopener\">${esc(t.app)}を開く<\/a>` : '';\n  return `<div class=\"card ${main?'main':''}\">\n    <span class=\"tag\">${esc(shortName(t.sub))}・レポート${t.rep.no}<\/span>\n    <div class=\"ttl\">${esc(t.label)}<\/div>\n    <div class=\"note\">${esc(t.note)}<\/div>\n    <div class=\"min\">約${t.min}分<\/div>\n    ${open}\n    <button class=\"btn done\" data-act=\"done\" data-id=\"${t.id}\">やった！<\/button>\n  <\/div>`;\n}\nfunction viewToday(){\n  const P = plan(TODAY); logPlan(P);\n  let h = `<header class=\"top\"><div class=\"date\">${fmtLong(TODAY)}<\/div><div class=\"term\">${esc(CONFIG.termName)}<\/div><\/header>`;\n\n  if(P.overdueReps.length){\n    h += `<div class=\"banner red\">締切をすぎたレポートがあります：${P.overdueReps.slice(0,2).map(x => esc(shortName(x.sub))+' レポート'+x.rep.no).join('、')}${P.overdueReps.length>2?' ほか'+(P.overdueReps.length-2)+'つ':''}。<br>学校の先生に連絡して、どうすればいいか聞こう。<\/div>`;\n  }\n  const m = missedInfo();\n  if(m) h += `<div class=\"banner soft\">やれなかった日のぶん（${m.n}日）は、このあとの日に入れ直したよ。気にせず、今日の1つから。<button class=\"x\" data-act=\"closeNotice\" aria-label=\"とじる\">×<\/button><\/div>`;\n\n  const nextRep = reportsList().filter(x => !x.rep.submitted && x.rep.due >= TODAY).sort((a,b) => a.rep.due < b.rep.due ? -1 : 1)[0];\n  if(nextRep){\n    const ts = reportTasks(nextRep.sub, nextRep.rep), dn = ts.filter(isDone).length, left = diffDays(TODAY, nextRep.rep.due);\n    h += `<div class=\"card\"><div class=\"dl\"><div><div class=\"muted\">つぎの締切<\/div><b>${esc(shortName(nextRep.sub))} レポート${nextRep.rep.no}<\/b>　${fmt(nextRep.rep.due)}<\/div><div class=\"big\">${left===0?'今日':'あと'+left+'日'}<\/div><\/div>\n      <div class=\"bar\"><i style=\"width:${Math.round(dn/ts.length*100)}%\"><\/i><\/div><div class=\"muted\">${dn} / ${ts.length} できた<\/div><\/div>`;\n  }\n\n  const todays = P.sched[TODAY] || [];\n  const doneToday = allTasks().filter(t => S.done[t.id] && S.done[t.id].date === TODAY);\n  h += '<h2>今日の1つ<\/h2>';\n  if(!P.list.length){\n    h += `<div class=\"card main\"><div class=\"ttl\">今期のレポートは、ぜんぶおわり！<\/div><div class=\"note\">よくがんばったね。テストの日は「今期」で確かめよう。<\/div><\/div>`;\n  } else if(todays.length){\n    h += taskCard(todays[0], true);\n    if(todays.length > 1) h += `<p class=\"muted\">今日は、このあともう${todays.length-1}つあります。<\/p>`;\n  } else if(ui.extra){\n    h += taskCard(P.list[0], true);\n    h += `<p class=\"muted\">先取りです。やらなくても計画はくずれません。<\/p>`;\n  } else if(doneToday.length){\n    h += `<div class=\"card main\"><div class=\"ttl\">今日のぶんは、おわり！<\/div>${weekStrip(TODAY)}\n      <button class=\"btn sub\" data-act=\"extra\">もう1つやる（先取り）<\/button><\/div>`;\n  } else {\n    h += `<div class=\"card main\"><div class=\"ttl\">今日はお休みの日<\/div><div class=\"note\">勉強する日に選んでいない日です。<\/div>\n      <button class=\"btn sub\" data-act=\"extra\">やるなら、これ<\/button><\/div>`;\n  }\n\n  const nextDay = Object.keys(P.sched).filter(d => d > TODAY).sort()[0];\n  if(nextDay && P.list.length){\n    const t = P.sched[nextDay][0];\n    h += `<div class=\"card\"><div class=\"muted\">つぎ　${fmt(nextDay)}<\/div><b>${esc(t.label)}<\/b>　<span class=\"muted\">${esc(shortName(t.sub))}・約${t.min}分<\/span><\/div>`;\n  }\n  if(P.list.length){\n    h += `<div class=\"card\">${paceChip(P)}`;\n    if(P.cap > S.minutes) h += `<p class=\"muted\" style=\"margin:8px 0 0\">締切に間に合わせるには、1日 約${P.cap}分 いります。勉強する日をふやすと、1日のぶんがへります。<\/p><button class=\"btn ghost\" data-act=\"tab\" data-tab=\"settings\">勉強する日・時間を見直す<\/button>`;\n    h += `<\/div>`;\n  }\n  return h;\n}\n\n/* ---------- やった！のあと ---------- */\nfunction sheetHtml(){\n  const t = allTasks().find(x => x.id === ui.sheet.id);\n  if(!t) return '';\n  const ts = reportTasks(t.sub, t.rep), left = ts.filter(x => !isDone(x)).length;\n  let msg;\n  if(t.kind === 'submit') msg = `${esc(shortName(t.sub))} レポート${t.rep.no}を出した！<br>単位に1歩近づいたよ。`;\n  else msg = `${pickCheer(t.id)}<br><span class=\"muted\">${esc(shortName(t.sub))} レポート${t.rep.no}を出すまで、あと${left}つ<\/span>`;\n  let body;\n  if(ui.sheet.tip){\n    body = `<div class=\"tip\">${ui.sheet.tip}<\/div><button class=\"btn done\" data-act=\"closeSheet\">とじる<\/button>`;\n  } else {\n    body = `<p style=\"margin:14px 0 4px\">どうだった？<\/p>\n      <div class=\"feel\"><button data-act=\"feel\" data-v=\"1\"><span>😣<\/span>むずかしい<\/button><button data-act=\"feel\" data-v=\"2\"><span>🙂<\/span>ふつう<\/button><button data-act=\"feel\" data-v=\"3\"><span>😄<\/span>わかった<\/button><\/div>\n      <button class=\"btn ghost\" data-act=\"undo\">まちがえて押した（とりけす）<\/button>`;\n  }\n  return `<div class=\"shade\"><div class=\"sheet\"><div class=\"big\">やったね！<\/div><p>${msg}<\/p>${body}<\/div><\/div>`;\n}\nfunction tipFor(t){\n  if(t.kind === 'lesson') return 'むずかしいのは、ふつうのこと。もう一度ひらいて、「なるほど」の欄をゆっくり読んでみよう。';\n  if(t.kind === 'rep') return 'わからなかった問題に印をつけておこう。スクーリングで先生に聞くときに役立つよ。';\n  return 'むずかしかったところをメモしておくと、あとで聞くときに役立つよ。';\n}\n\n/* ---------- 今週 ---------- */\nfunction viewWeek(){\n  const P = plan(TODAY), dd = doneDates();\n  const wk = weekDates(TODAY), did = wk.filter(d => dd.has(d)).length;\n  const goal = S.days.length || 7;\n  let h = `<header class=\"top\"><div class=\"date\">今週<\/div><div class=\"term\">${fmt(wk[0])}〜${fmt(wk[6])}<\/div><\/header>`;\n  h += `<div class=\"card\"><h3>今週の記録<\/h3>${weekStrip(TODAY)}<p class=\"muted\" style=\"margin:0\">やった日 <b>${did}<\/b> 日 ／ 目標 ${goal} 日（1日休んでも、だいじょうぶ）<\/p><\/div>`;\n  h += `<h2>これからの7日<\/h2><div class=\"card\">`;\n  const all = allTasks();\n  for(let i=0;i<7;i++){\n    const d = addDays(TODAY, i);\n    const done = i === 0 ? all.filter(t => S.done[t.id] && S.done[t.id].date === d) : [];\n    const pl = P.sched[d] || [];\n    let items = done.map(t => `<li class=\"ok\">${esc(t.label)}（${esc(shortName(t.sub))}）<\/li>`).join('') +\n                pl.map(t => `<li>${esc(t.label)}（${esc(shortName(t.sub))}）<\/li>`).join('');\n    if(!items) items = `<li class=\"muted\" style=\"list-style:none;margin-left:-20px\">${P.isStudy(d) ? '予定なし' : 'お休み'}<\/li>`;\n    h += `<div class=\"day\"><div class=\"d\">${fmt(d)}${i===0?'　今日':''}<\/div><ul>${items}<\/ul><\/div>`;\n  }\n  return h + '<\/div>';\n}\n\n/* ---------- 今期 ---------- */\nfunction viewTerm(){\n  const P = plan(TODAY);\n  let h = `<header class=\"top\"><div class=\"date\">今期<\/div><div class=\"term\">${esc(CONFIG.termName)}<\/div><\/header>`;\n  h += `<div class=\"card\">${paceChip(P)}<p class=\"muted\" style=\"margin:8px 0 0\">レポートをぜんぶ出して合格すると、単位にぐっと近づきます。スクーリングとテストも忘れずに。<\/p><\/div>`;\n  S.subs.forEach(s => {\n    const n = s.reports.filter(r => r.submitted).length;\n    h += `<div class=\"card\"><h3>${esc(s.name)}<\/h3><div class=\"bar\"><i style=\"width:${Math.round(n/s.reports.length*100)}%\"><\/i><\/div><div class=\"muted\">出したレポート ${n} / ${s.reports.length}<\/div>`;\n    s.reports.forEach(r => {\n      const ts = reportTasks(s,r), dn = ts.filter(isDone).length, left = diffDays(TODAY, r.due);\n      let st;\n      if(r.submitted) st = `<span class=\"ok\">出した ✓<\/span>`;\n      else if(left < 0) st = `<span class=\"ng\">締切すぎ<\/span> <button data-act=\"submit\" data-s=\"${s.id}\" data-n=\"${r.no}\">出した<\/button>`;\n      else st = `${dn}/${ts.length}・あと${left}日 <button data-act=\"submit\" data-s=\"${s.id}\" data-n=\"${r.no}\">出した<\/button>`;\n      h += `<div class=\"rep\"><div class=\"n\">レポート${r.no}<\/div><div class=\"due\">${fmt(r.due)}<\/div><div class=\"st\">${st}<\/div><\/div>`;\n    });\n    h += `<\/div>`;\n  });\n  return h;\n}\n\n/* ---------- せってい ---------- */\nfunction viewSettings(){\n  const dn = S.days.length ? S.days.map(d => W[d]).join('・') : '毎日';\n  return `<header class=\"top\"><div class=\"date\">せってい<\/div><\/header>\n    <div class=\"card\"><h3>科目と締切<\/h3><p class=\"muted\" style=\"margin:0\">${S.subs.map(s => esc(s.name)).join('、') || 'まだありません'}<\/p>\n      <button class=\"btn sub\" data-act=\"edit\" data-step=\"1\">科目と締切を直す<\/button><\/div>\n    <div class=\"card\"><h3>勉強する日と時間<\/h3><p class=\"muted\" style=\"margin:0\">${dn}／1日 約${S.minutes}分<\/p>\n      <button class=\"btn sub\" data-act=\"edit\" data-step=\"3\">勉強する日と時間を直す<\/button><\/div>\n    <div class=\"card\"><h3>記録<\/h3><p class=\"muted\" style=\"margin:0\">記録はこのスマホの中だけに残ります。<\/p>\n      <button class=\"btn ghost\" data-act=\"reset\" style=\"color:var(--red)\">記録をすべて消す<\/button><\/div>`;\n}\n\n/* ---------- はじめの設定（3ステップ） ---------- */\nfunction viewSetup(){\n  let h = `<header class=\"top\"><div class=\"date\">${ui.editing ? '設定を直す' : 'はじめに'}<\/div><div class=\"term\">${ui.step} / 3<\/div><\/header>`;\n  if(ui.step === 1){\n    h += `<div class=\"step\">ステップ1<\/div><h2>受講している科目をえらぼう<\/h2>`;\n    Object.keys(CONFIG.subjects).forEach(k => {\n      const on = S.subs.some(s => s.id === k);\n      h += `<label class=\"pick ${on?'on':''}\"><input type=\"checkbox\" data-act=\"pick\" data-k=\"${k}\" ${on?'checked':''}>${esc(CONFIG.subjects[k].name)}<\/label>`;\n    });\n    const others = S.subs.filter(s => s.key === 'other');\n    h += `<div class=\"card\"><h3>ほかの科目<\/h3>`;\n    others.forEach(s => h += `<div class=\"dl\" style=\"padding:6px 0\"><span>${esc(s.name)}（レポート${s.reports.length}回）<\/span><button class=\"del\" data-act=\"delOther\" data-s=\"${s.id}\">けす<\/button><\/div>`);\n    h += `<div class=\"other\"><input id=\"oname\" placeholder=\"科目の名前\" maxlength=\"20\"><select id=\"ocount\">${[1,2,3,4,5,6,7,8,9,10,11,12].map(n => `<option ${n===6?'selected':''}>${n}<\/option>`).join('')}<\/select><button data-act=\"addOther\">追加<\/button><\/div>\n      <p class=\"muted\" style=\"margin:6px 0 0\">右の数字は、今期のレポートの回数です。<\/p><\/div>`;\n    h += `<button class=\"btn done\" data-act=\"step\" data-to=\"2\" ${S.subs.length?'':'disabled'}>つぎへ<\/button>`;\n  } else if(ui.step === 2){\n    h += `<div class=\"step\">ステップ2<\/div><h2>レポートの締切を確かめよう<\/h2>\n      <p class=\"muted\">はじめに入っている日付は仮です。学習の手引きとちがったら直してね。もう出したレポートには ✓ を。<\/p>`;\n    S.subs.forEach(s => {\n      h += `<div class=\"card\"><h3>${esc(s.name)}<\/h3>`;\n      s.reports.forEach(r => h += `<div class=\"row\"><div class=\"n\">レポート${r.no}<\/div><input type=\"date\" value=\"${r.due}\" data-act=\"due\" data-s=\"${s.id}\" data-n=\"${r.no}\"><label><input type=\"checkbox\" data-act=\"sub\" data-s=\"${s.id}\" data-n=\"${r.no}\" ${r.submitted?'checked':''}>出した<\/label><\/div>`);\n      h += `<\/div>`;\n    });\n    h += `<button class=\"btn done\" data-act=\"step\" data-to=\"3\">つぎへ<\/button><button class=\"btn ghost\" data-act=\"step\" data-to=\"1\">もどる<\/button>`;\n  } else {\n    h += `<div class=\"step\">ステップ3<\/div><h2>勉強する日と時間<\/h2><p class=\"muted\">勉強する曜日をえらぼう（バイトや用事のある日は外してOK）。<\/p>\n      <div class=\"wd\">${[1,2,3,4,5,6,0].map(d => `<button class=\"${S.days.includes(d)?'on':''}\" data-act=\"wd\" data-d=\"${d}\">${W[d]}<\/button>`).join('')}<\/div>\n      <p class=\"muted\" style=\"margin-top:18px\">1日にどれくらい？<\/p>\n      <div class=\"mins\">${[15,30,45,60].map(m => `<button class=\"${S.minutes===m?'on':''}\" data-act=\"mins\" data-m=\"${m}\">${m}分<\/button>`).join('')}<\/div>\n      <button class=\"btn done\" data-act=\"finish\" style=\"margin-top:24px\" ${S.days.length?'':'disabled'}>${ui.editing ? '保存する' : '計画をつくる'}<\/button>\n      <button class=\"btn ghost\" data-act=\"step\" data-to=\"${ui.editing ? 0 : 2}\">もどる<\/button>`;\n  }\n  return h;\n}\nfunction madeSheet(){\n  const P = plan(TODAY);\n  const dn = S.days.map(d => W[d]).join('・');\n  return `<div class=\"shade\"><div class=\"sheet\"><div class=\"big\">計画ができたよ！<\/div>\n    <p>締切から逆算して、毎日の「1つ」を決めました。<br>あなたは <b>今日の1つ<\/b> をやって「やった！」を押すだけ。<\/p>\n    <p class=\"muted\">${dn}／1日 約${P.cap}分${P.cap > S.minutes ? '（締切に間に合わせるため、少し多め）' : ''}<\/p>\n    <button class=\"btn done\" data-act=\"closeSheet\">はじめる<\/button><\/div><\/div>`;\n}\n\n/* ---------- 描画 ---------- */\nfunction render(){\n  TODAY = todayStr();\n  const app = document.getElementById('app'), nav = document.getElementById('nav');\n  let h;\n  if(ui.step){ h = viewSetup(); nav.style.display = 'none'; }\n  else{\n    nav.style.display = 'flex';\n    h = ui.tab === 'week' ? viewWeek() : ui.tab === 'term' ? viewTerm() : ui.tab === 'settings' ? viewSettings() : viewToday();\n    nav.innerHTML = [['today','☀️','今日'],['week','📅','今週'],['term','🗺️','今期'],['settings','⚙️','せってい']]\n      .map(([k,i,l]) => `<button class=\"${ui.tab===k?'on':''}\" data-act=\"tab\" data-tab=\"${k}\"><span>${i}<\/span>${l}<\/button>`).join('');\n  }\n  if(ui.sheet) h += ui.sheet.made ? madeSheet() : sheetHtml();\n  app.innerHTML = h;\n}\n\nfunction findRep(sid, no){ const s = S.subs.find(x => x.id === sid); return s && s.reports.find(r => r.no === no); }\n\ndocument.addEventListener('click', e => {\n  const el = e.target.closest('[data-act]'); if(!el) return;\n  const a = el.dataset.act;\n  if(['due','sub','pick'].includes(a)) return; // change で扱う\n  if(a === 'tab'){ ui.tab = el.dataset.tab; ui.extra = false; window.scrollTo(0,0); }\n  else if(a === 'done'){\n    const t = allTasks().find(x => x.id === el.dataset.id); if(!t) return;\n    S.done[t.id] = {date:TODAY, feel:null};\n    if(t.kind === 'submit') t.rep.submitted = true;\n    ui.extra = false; ui.sheet = {id:t.id}; save();\n  }\n  else if(a === 'feel'){\n    const v = Number(el.dataset.v), id = ui.sheet.id;\n    if(S.done[id]) S.done[id].feel = v; save();\n    if(v === 1){ const t = allTasks().find(x => x.id === id); ui.sheet.tip = t ? tipFor(t) : ''; }\n    else ui.sheet = null;\n  }\n  else if(a === 'undo'){\n    const t = allTasks().find(x => x.id === ui.sheet.id);\n    if(t){ delete S.done[t.id]; if(t.kind === 'submit') t.rep.submitted = false; }\n    ui.sheet = null; save();\n  }\n  else if(a === 'closeSheet'){ ui.sheet = null; }\n  else if(a === 'closeNotice'){ S.notice[TODAY] = 1; save(); }\n  else if(a === 'extra'){ ui.extra = true; }\n  else if(a === 'submit'){\n    const r = findRep(el.dataset.s, Number(el.dataset.n));\n    if(r && confirm('レポート'+r.no+'を「出した」にしますか？')){ r.submitted = true; save(); }\n  }\n  else if(a === 'step'){ const to = Number(el.dataset.to); ui.step = to; if(!to) ui.editing = false; window.scrollTo(0,0); }\n  else if(a === 'edit'){ ui.editing = true; ui.step = Number(el.dataset.step); window.scrollTo(0,0); }\n  else if(a === 'addOther'){\n    const name = document.getElementById('oname').value.trim();\n    if(!name){ document.getElementById('oname').focus(); return; }\n    S.subs.push(makeOther(name, Number(document.getElementById('ocount').value))); save();\n  }\n  else if(a === 'delOther'){ S.subs = S.subs.filter(s => s.id !== el.dataset.s); save(); }\n  else if(a === 'wd'){\n    const d = Number(el.dataset.d);\n    S.days = S.days.includes(d) ? S.days.filter(x => x !== d) : [...S.days, d].sort(); save();\n  }\n  else if(a === 'mins'){ S.minutes = Number(el.dataset.m); save(); }\n  else if(a === 'finish'){\n    const first = !S.setup;\n    S.setup = true; ui.step = 0; ui.editing = false; ui.tab = 'today';\n    // 今日の計画をつくり直す（設定を変えたので）\n    delete S.planLog[TODAY]; save();\n    if(first) ui.sheet = {made:true};\n    window.scrollTo(0,0);\n  }\n  else if(a === 'reset'){\n    if(confirm('記録と設定をすべて消します。よいですか？')){ try{ localStorage.removeItem(KEY); }catch(_){} S = fresh(); ui.step = 1; ui.tab = 'today'; }\n  }\n  render();\n});\ndocument.addEventListener('change', e => {\n  const el = e.target.closest('[data-act]'); if(!el) return;\n  const a = el.dataset.act;\n  if(a === 'pick'){\n    const k = el.dataset.k;\n    if(el.checked){ if(!S.subs.some(s => s.id === k)){ S.subs.push(makeSub(k)); } }\n    else S.subs = S.subs.filter(s => s.id !== k);\n    // 決まった科目を先に並べる\n    const order = Object.keys(CONFIG.subjects);\n    S.subs.sort((x,y) => (order.indexOf(x.id)+1 || 99) - (order.indexOf(y.id)+1 || 99));\n  }\n  else if(a === 'due'){ const r = findRep(el.dataset.s, Number(el.dataset.n)); if(r && el.value) r.due = el.value; }\n  else if(a === 'sub'){ const r = findRep(el.dataset.s, Number(el.dataset.n)); if(r) r.submitted = el.checked; }\n  save(); render();\n});\ndocument.addEventListener('visibilitychange', () => { if(!document.hidden && todayStr() !== TODAY) render(); });\n\nrender();\n<\/script>\n<\/body>\n<\/html>\n";
+const START_DAY = '2026-10-23';
+window.DEMO_TODAY = START_DAY;
+const RECORD = /[?&]record\b/.test(location.search);
+if(RECORD) document.body.classList.add('rec');
+
+const $ = s => document.querySelector(s);
+const ifr = $('#scr'), over = $('#over'), finger = $('#finger'), ripple = $('#ripple'), hl = $('#hl');
+let D = null, Wn = null;
+
+/* ---------- 配置（横長＝左に画面・右に説明／縦長＝上に説明・下に画面） ---------- */
+function layout(){
+  const W = innerWidth, H = innerHeight, land = W / H >= 1.05, st = $('#stage'), cap = $('#cap'), pb = $('#phoneBox');
+  st.className = land ? 'land' : 'port';
+  const u = Math.min(W, H * 1.78) / 1280;   // 1280×720 を基準にした文字の大きさ
+  let s;
+  if(land){
+    const pad = Math.max(16, 28 * u);
+    s = Math.min((H - pad * 2) / 868, (W * 0.46) / 414);
+    const pw = 414 * s;
+    const cw = Math.min(640 * u, W - pw - pad * 3);
+    cap.style.height = 'auto'; cap.style.marginBottom = '0';
+    cap.style.width = cw + 'px'; cap.style.marginLeft = Math.max(pad, 64 * u) + 'px'; cap.style.marginTop = '0';
+    setVars(cap, u, 1);
+  } else {
+    const uu = W / 720;
+    const pad = 16;
+    cap.style.width = (W - pad * 2) + 'px'; cap.style.marginLeft = '0'; cap.style.marginTop = '0';
+    setVars(cap, uu, 0.9);
+    const k = Math.max(11, 16 * uu * .9), m = Math.max(22, 52 * uu * .9), tt = Math.max(19, 40 * uu * .9), ss = Math.max(13, 21 * uu * .9);
+    const ch = Math.ceil(k * 1.9 + m * 1.25 + tt * 1.45 * 2 + tt * .7 + ss * 1.9 * 2 + 6);
+    cap.style.height = ch + 'px'; cap.style.marginBottom = '12px';
+    s = Math.min((H - ch - 12 - pad * 2 - 34) / 868, (W - pad * 2) / 414);
+  }
+  pb.style.width = 414 * s + 'px'; pb.style.height = 868 * s + 'px';
+  $('#phone').style.transform = 'scale(' + s + ')';
+  const t = $('#title'), tu = Math.min(W / 1280, H / 720) * (land ? 1 : 1.6);
+  t.style.setProperty('--th', Math.max(34, 92 * tu) + 'px');
+  t.style.setProperty('--tl', Math.max(15, 30 * tu) + 'px');
+  t.style.setProperty('--tk', Math.max(11, 17 * tu) + 'px');
+}
+function setVars(el, u, f){
+  el.style.setProperty('--k', Math.max(11, 16 * u * f) + 'px');
+  el.style.setProperty('--m', Math.max(22, 52 * u * f) + 'px');
+  el.style.setProperty('--t', Math.max(19, 40 * u * f) + 'px');
+  el.style.setProperty('--s', Math.max(13, 21 * u * f) + 'px');
+}
+addEventListener('resize', layout);
+
+/* ---------- アプリを読みこむ ---------- */
+let loaded = false;
+function loadApp(){
+  loaded = false;
+  window.DEMO_TODAY = START_DAY;
+  return new Promise(res => {
+    ifr.onload = () => { D = ifr.contentDocument; Wn = ifr.contentWindow; loaded = true; res(); };
+    ifr.srcdoc = APP;
+  });
+}
+
+/* ---------- 時間で動くしくみ（録画のときは1コマずつ進める） ---------- */
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const lerp = (a, b, p) => a + (b - a) * p;
+let queue = [], cur = null, bg = [], chapter = -1, finished = false;
+function step(dt){
+  bg = bg.filter(a => { a.t += dt; a.f(Math.min(1, a.t / a.d)); return a.t < a.d; });
+  if(cur){ cur.t += dt; if(cur.tick(cur.t)) cur = null; }
+  let guard = 0;
+  while(!cur && guard++ < 50){
+    if(!queue.length){ finished = true; return; }
+    cur = queue.shift(); cur.t = 0; cur.start && cur.start();
+    if(cur.tick(0)) cur = null;
+  }
+}
+const anim = (d, f) => bg.push({t: 0, d, f});
+const act = o => queue.push(o);
+
+/* 指の位置（アプリ画面の座標） */
+const F = {x: 195, y: 900, vis: 0, sc: 1};
+function drawFinger(){
+  finger.style.transform = `translate(${F.x}px,${F.y}px) scale(${F.sc})`;
+  finger.style.opacity = F.vis;
+}
+function rectOf(sel){
+  const el = typeof sel === 'string' ? D.querySelector(sel) : sel;
+  return el ? el.getBoundingClientRect() : null;
+}
+const navH = () => { const n = D.querySelector('nav'); return n && n.style.display !== 'none' ? n.offsetHeight : 0; };
+
+/* ---------- 動きの部品 ---------- */
+function wait(ms){ act({tick: t => t >= ms}); }
+function call(fn){ act({tick: () => (fn(), true)}); }
+function caption(mark, title, sub){
+  call(() => {
+    chapter++;
+    $('#capMark').textContent = mark; $('#capMark').style.display = mark ? '' : 'none';
+    $('#capT').innerHTML = title; $('#capS').innerHTML = sub;
+    [...$('#dots').children].forEach((d, i) => d.classList.toggle('on', i === chapter));
+    const b = $('#capBody');
+    anim(550, p => { const e = ease(p); b.style.opacity = e; b.style.transform = `translateY(${(1 - e) * 14}px)`; });
+  });
+}
+function scrollTo(target, ms = 900){
+  let from, to;
+  act({
+    start(){
+      from = Wn.scrollY;
+      const max = D.documentElement.scrollHeight - Wn.innerHeight;
+      to = typeof target === 'number' ? target : Wn.scrollY + rectOf(target).top - 80;
+      to = Math.max(0, Math.min(max, to));
+    },
+    tick(t){ const p = Math.min(1, t / ms); Wn.scrollTo(0, lerp(from, to, ease(p))); return p >= 1; }
+  });
+}
+function tap(sel, opt = {}){
+  let el, sFrom, sTo, sd, mFrom, mTo, hadShade, clicked;
+  const md = opt.move || 620, down = 160, hold = opt.after != null ? opt.after : 420;
+  act({
+    start(){
+      el = D.querySelector(sel); clicked = false;
+      const r = el.getBoundingClientRect(), visH = Wn.innerHeight - navH();
+      sFrom = Wn.scrollY; sTo = sFrom; sd = 0;
+      if(r.top < 70 || r.bottom > visH - 12){
+        const max = D.documentElement.scrollHeight - Wn.innerHeight;
+        sTo = Math.max(0, Math.min(max, sFrom + r.top + r.height / 2 - visH * 0.55));
+        sd = Math.min(1100, Math.max(450, Math.abs(sTo - sFrom) * 0.9));
+      }
+      mFrom = null;
+    },
+    tick(t){
+      if(t < sd){ Wn.scrollTo(0, lerp(sFrom, sTo, ease(t / sd))); return false; }
+      if(sd && Wn.scrollY !== sTo) Wn.scrollTo(0, sTo);
+      const tm = t - sd;
+      if(!mFrom){
+        const r = el.getBoundingClientRect();
+        mFrom = {x: F.x, y: F.y, v: F.vis};
+        mTo = {x: r.left + (opt.dx != null ? opt.dx : r.width / 2), y: r.top + (opt.dy != null ? opt.dy : r.height / 2)};
+      }
+      if(tm < md){
+        const e = ease(tm / md);
+        F.x = lerp(mFrom.x, mTo.x, e); F.y = lerp(mFrom.y, mTo.y, e);
+        F.vis = Math.max(F.vis, Math.min(1, mFrom.v + tm / 250)); F.sc = 1; drawFinger(); return false;
+      }
+      F.x = mTo.x; F.y = mTo.y; F.vis = 1;
+      const tp = tm - md;
+      if(tp < down){ F.sc = 1 - 0.18 * (tp / down); drawFinger(); return false; }
+      if(!clicked){
+        clicked = true;
+        hadShade = !!D.querySelector('.shade');
+        ripple.style.left = F.x + 'px'; ripple.style.top = F.y + 'px';
+        anim(520, p => { ripple.style.opacity = (1 - p) * .9; ripple.style.transform = `scale(${1 + p * 1.6})`; });
+        if(opt.before) opt.before(el);
+        el.click();
+        if(!hadShade && D.querySelector('.shade')) sheetIn();
+      }
+      const th = tp - down;
+      F.sc = lerp(0.82, 1, Math.min(1, th / 180)); drawFinger();
+      return th >= hold;
+    }
+  });
+}
+function sheetIn(){
+  const sh = D.querySelector('.shade'), s = D.querySelector('.sheet');
+  sh.style.opacity = 0; s.style.transform = 'translateY(100%)';
+  anim(420, p => {
+    const e = ease(p);
+    const sh2 = D.querySelector('.shade'), s2 = D.querySelector('.sheet');
+    if(sh2) sh2.style.opacity = Math.min(1, p * 1.6);
+    if(s2) s2.style.transform = `translateY(${(1 - e) * 100}%)`;
+  });
+}
+function typeText(sel, text, per = 170){
+  let el;
+  act({
+    start(){ el = D.querySelector(sel); el.focus({preventScroll: true}); el.value = ''; },
+    tick(t){ const n = Math.min(text.length, Math.floor(t / per)); el.value = text.slice(0, n); return t >= per * text.length + 250; }
+  });
+}
+function setVal(sel, v){ call(() => { const el = D.querySelector(sel); el.value = v; el.dispatchEvent(new Wn.Event('change', {bubbles: true})); }); }
+function highlight(sel, ms){
+  call(() => {
+    const r = rectOf(sel); if(!r) return;
+    const p = 7;
+    Object.assign(hl.style, {left: r.left - p + 'px', top: r.top - p + 'px', width: r.width + p * 2 + 'px', height: r.height + p * 2 + 'px'});
+    anim(ms, q => { const a = q < .12 ? q / .12 : q > .88 ? (1 - q) / .12 : 1; hl.style.opacity = a; });
+  });
+}
+function fingerAway(ms = 500){
+  let fx, fy, fv;
+  act({ start(){ fx = F.x; fy = F.y; fv = F.vis; },
+        tick(t){ const p = Math.min(1, t / ms); F.vis = fv * (1 - p); F.y = fy + 40 * ease(p); drawFinger(); return p >= 1; } });
+}
+function jump(big, small, day, during){
+  const j = $('#jump');
+  call(() => { $('#jumpB').textContent = big; $('#jumpS').textContent = small; });
+  act({ tick(t){ j.style.opacity = Math.min(1, t / 450); return t >= 450; } });
+  call(() => { window.DEMO_TODAY = day; during && during(); });
+  wait(1100);
+  act({ tick(t){ j.style.opacity = 1 - Math.min(1, t / 450); return t >= 450; } });
+}
+const TITLES = {
+  intro: `<div class="k">勉強ナビゲーションアプリ</div><h1>今日の1つ</h1><div class="rule"></div>
+    <p>計画は、アプリが立てる。<br>あなたは、今日の1つをやるだけ。</p><div class="s">通信制高校の生徒のために</div>`,
+  outro: `<h1>今日の1つ</h1><div class="rule"></div>
+    <p>締切から逆算した計画を、<br>毎日、1つずつ。</p><div class="s">制作：至學舎</div>`
+};
+function titleSet(which){ call(() => { $('#titleIn').innerHTML = TITLES[which]; }); }
+function titleFade(to, ms = 700){
+  const t = $('#title'), inn = $('#titleIn'); let from;
+  act({ start(){ from = +getComputedStyle(t).opacity; },
+        tick(x){ const p = Math.min(1, x / ms), o = lerp(from, to, ease(p)); t.style.opacity = o; inn.style.transform = `translateY(${(1 - o) * -10}px)`; return p >= 1; } });
+}
+function titleIn(ms = 700){ // 中身をふわっと出す
+  const inn = $('#titleIn');
+  act({ tick(x){ const p = Math.min(1, x / ms), e = ease(p); inn.style.opacity = e; inn.style.transform = `translateY(${(1 - e) * 16}px)`; return p >= 1; } });
+}
+
+/* ---------- 台本 ---------- */
+const CAPS = 10;
+function script(){
+  chapter = -1;
+  titleSet('intro'); call(() => { $('#title').style.opacity = 1; $('#titleIn').style.opacity = 0; F.vis = 0; F.x = 195; F.y = 900; drawFinger(); });
+  titleIn(900);
+  wait(3300);
+  titleFade(0, 800);
+
+  caption('①', '受講している科目をえらぶ', '数学Ⅱと英語コミュニケーションⅡに対応。<br>ほかの科目は、名前とレポートの回数を入れるだけ。');
+  wait(700);
+  tap('label.pick:nth-of-type(1)', {dx: 34});
+  tap('label.pick:nth-of-type(2)', {dx: 34});
+  tap('#oname', {after: 250});
+  typeText('#oname', '国語');
+  tap('#ocount', {after: 200});
+  setVal('#ocount', '4');
+  wait(300);
+  tap('[data-act=addOther]', {after: 700});
+  tap('[data-act=step][data-to="2"]', {after: 300});
+
+  caption('②', 'レポートの締切を確かめる', '学校の日程を先に入れておけば、<br>生徒は確かめるだけ。');
+  wait(900);
+  scrollTo(620, 1800);
+  wait(700);
+  tap('[data-act=step][data-to="3"]', {after: 300});
+
+  caption('③', '勉強する曜日と時間をえらぶ', 'バイトや用事のある日は、外してOK。');
+  wait(700);
+  tap('[data-act=wd][data-d="3"]', {after: 250});
+  tap('[data-act=wd][data-d="6"]', {after: 250});
+  tap('[data-act=mins][data-m="45"]', {after: 500});
+  tap('[data-act=finish]', {after: 200});
+  fingerAway(450);
+
+  caption('', '締切から逆算して、<br>毎日の「1つ」をアプリが決める', '生徒が計画を立てなくていい。');
+  wait(2600);
+  tap('[data-act=closeSheet]', {after: 300});
+
+  caption('', '開くと、今日やることが<br>1つだけ出る', 'つぎの締切まであと何日か。<br>どれくらい時間がかかるかも、ひと目で。');
+  call(() => { F.vis = 0; drawFinger(); });
+  highlight('.main', 3200);
+  wait(3400);
+
+  caption('', 'やったら「やった<span class="ex">！</span>」を押すだけ', 'はげましのひとことと、<br>レポートを出すまで あといくつかが返ってくる。');
+  tap('.main [data-act=done]', {after: 200});
+  fingerAway(450);
+  wait(1500);
+  tap('[data-act=feel][data-v="1"]', {after: 200});
+  fingerAway(450);
+  caption('', '「むずかしい」ときは、<br>つぎの一手を返す', 'つまずいた日こそ、やめずにすむように。');
+  wait(2600);
+  tap('[data-act=closeSheet]', {after: 1300});
+
+  caption('', '今週は、やった日に丸', 'これからの7日の予定も見える。<br>1日休んでも、だいじょうぶ。');
+  tap('nav [data-tab=week]', {after: 1200});
+  scrollTo(330, 1300);
+  wait(1300);
+
+  caption('', '今期は、<br>科目ごとのレポートと締切', '単位までの道のりが見える。');
+  tap('nav [data-tab=term]', {after: 700});
+  scrollTo(560, 2200);
+  wait(900);
+  fingerAway();
+
+  caption('', 'やれなかった日があっても、<br>計画をつくり直す', '赤だらけにしない。<br>気にせず、今日の1つから。');
+  jump('3日後', '2日、やれなかった……', '2026-10-27', () => { D.querySelector('nav [data-tab=today]').click(); });
+  highlight('.banner.soft', 3400);
+  wait(3600);
+
+  titleSet('outro');
+  call(() => { $('#titleIn').style.opacity = 0; });
+  titleFade(1, 700);
+  titleIn(800);
+  wait(3600);
+}
+
+/* ---------- はじめる ---------- */
+function buildDots(){ $('#dots').innerHTML = Array.from({length: CAPS}, () => '<i></i>').join(''); }
+function resetFrame(){
+  queue = []; cur = null; bg = []; finished = false;
+  hl.style.opacity = 0; ripple.style.opacity = 0; $('#jump').style.opacity = 0;
+  $('#capBody').style.opacity = 0; $('#capT').innerHTML = ''; $('#capS').innerHTML = ''; $('#capMark').textContent = '';
+}
+async function prepare(){
+  layout(); buildDots(); resetFrame();
+  await loadApp();
+  script();
+}
+window.__demo = {
+  ready: null,
+  step(ms){ step(ms); return {chapter, finished}; }
+};
+window.__demo.ready = (document.fonts ? document.fonts.ready : Promise.resolve()).then(prepare);
+
+if(!RECORD){
+  let last = null, busy = false;
+  const loop = now => {
+    if(last == null) last = now;
+    const dt = Math.min(100, now - last); last = now;
+    if(!busy && loaded){
+      step(dt);
+      if(finished){ busy = true; prepare().then(() => { busy = false; last = null; }); }
+    }
+    requestAnimationFrame(loop);
+  };
+  window.__demo.ready.then(() => requestAnimationFrame(loop));
+  $('#replay').addEventListener('click', () => { if(!busy){ busy = true; prepare().then(() => { busy = false; last = null; }); } });
+}
+</script>
+</body>
+</html>

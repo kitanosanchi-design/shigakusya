@@ -1,10 +1,11 @@
-<!doctype html><html lang="ja"><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="ja"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>至學舎</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="オンライン予備校 至學舎。すべてのこども達に、本質的な学びを。開校準備中・事前登録受付予定。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Shippori+Mincho+B1:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Old+Mincho:wght@600;700&display=swap">
 <link rel="stylesheet" href="site.css">
 
 <div class="proto-band" role="note">試作版です。ご意見をお聞かせください。</div>
@@ -25,7 +26,7 @@
     <div class="wrap">
       <div class="hero-text">
         <p class="eyebrow">オンライン予備校</p>
-        <h1>至學舎</h1>
+        <h1 class="fude-title"><span class="vh">至學舎</span><span class="fude fude-name" aria-hidden="true"></span></h1>
         <button type="button" class="about-btn" aria-expanded="false" aria-controls="name-box">名前について</button>
         <div class="toggle-box" id="name-box" hidden>
           <h3 class="tb-h">至</h3>
@@ -57,6 +58,7 @@
         <li>誤りを恥じない。誤りの構造を問う。</li>
         <li>深く学んだ人は、その力を、自分のためだけに使うことに物足りなさを覚えるようになります。至學舎は、そういう人が育つ基礎をつくりたいと考えています。</li>
       </ul>
+          <a class="more" href="https://claude.ai/artifact/Rs2jAWhJvbcxg4CV5iLCZN" target="_blank" rel="noopener">本『人はなぜ学ぶのか』（試作版）を読む</a>
         </div>
       </div>
     </div>
@@ -65,9 +67,9 @@
   <section class="band" id="philosophy">
     <div class="wrap">
       <h2 class="words3" aria-label="知る　感じる　考える　そして　動く">
-        <span class="l1">知る　感じる　考える</span>
+        <span class="l1"><span class="vh">知る　感じる　考える</span><span class="fude fude-l1" aria-hidden="true"></span></span>
         <span class="l2">そして</span>
-        <span class="l3">動く</span>
+        <span class="l3"><span class="vh">動く</span><span class="fude fude-l3" aria-hidden="true"></span></span>
       </h2>
       <button type="button" class="about-btn" aria-expanded="false" aria-controls="kotoba-box">この言葉について</button>
       <div class="toggle-box wide" id="kotoba-box" hidden>
@@ -164,9 +166,10 @@
     <div class="wrap">
       <div class="sec-head"><h2>自分で学ぶためのお助けツール</h2><p>見本</p></div>
       <div class="methods tools">
-        <div class="method"><h3>なっとく　数学Ⅱ</h3><p class="tool">自学アプリ（見本：第1回・第2回）</p><p>動かして、ためして、「なるほど」をつかむ。答えるとすぐに○かどうかがわかる。1回30分くらい。</p><a class="about-btn" href="tools/nattoku-math.html">開く</a></div>
+        <div class="method"><h3>基礎講座　数学Ⅰ 2次関数</h3><p class="tool">解説動画（見本：全15章）・スライドPDF</p><p>分野ごとに、章を立てて順に進む解説動画です。第1章から順に見てください。</p><p class="tool-links"><a class="about-btn" href="https://www.youtube.com/playlist?list=PLURfKvgGpu5Q" target="_blank" rel="noopener">動画を開く</a><a class="about-btn" href="https://drive.google.com/file/d/1lMXjgYNrG63aIKNyGNaarQGFEPGXG51X/view" target="_blank" rel="noopener">スライドPDF</a></p></div>
+        <div class="method"><h3>なっとく　数学Ⅰ 2次関数</h3><p class="tool">自学アプリ（見本：第1回・第4回）</p><p>動かして、ためして、『なるほど』をつかむ。答えるとすぐに○か×かがわかる。中学のふり返りから始まり、あやしいときは前の回にもどれ、わからなければ解説動画の章を開ける。1回30分くらい。</p><a class="about-btn" href="tools/nattoku-2jikansu.html">開く</a></div>
         <div class="method"><h3>なっとく　英語コミュニケーションⅡ</h3><p class="tool">自学アプリ（見本：第1回・第2回）</p><p>英語は「並べる順番」で意味が決まる。語順をとりもどすところから、1回ずつ進めます。</p><a class="about-btn" href="tools/nattoku-eigo.html">開く</a></div>
-        <div class="method"><h3>学習計画アプリ</h3><p class="tool">開発中</p><p>自分で学習計画を立てるためのアプリです。</p></div>
+        <div class="method"><h3>今日の1つ（学習計画アプリ）</h3><p class="tool">試作中・1分でわかるデモ</p><a class="demo-thumb" href="tools/kyou1-demo.html"><img src="img/kyou1-poster.jpg" alt="今日の1つ デモの表紙" width="960" height="540" loading="lazy"></a><p>受講している科目とレポートの締切を入れると、締切から逆算して、毎日やることを「1つ」だけ出します。やったら「やった！」を押すだけ。やれなかった日があっても、残りを入れ直します。</p><p class="note-inline">締切は、自分で入れます。</p><a class="about-btn" href="tools/kyou1-demo.html">1分でわかるデモ</a></div>
       </div>
       <p class="note">これは見本です。記録は、使っている端末の中だけに残ります。</p>
     </div>
@@ -180,9 +183,9 @@
         <p class="kicker">大学入試に受かる力は、学んだ「結果」であって、「目的」ではありません。</p>
       </div>
       <div class="courses">
-        <div class="course"><h3>数学</h3><dl><dt>担当</dt><dd><span class="ph">【講師名】</span></dd></dl></div>
-        <div class="course"><h3>英語</h3><dl><dt>担当</dt><dd><span class="ph">【講師名】</span></dd></dl></div>
-        <div class="course"><h3>地理</h3><dl><dt>担当</dt><dd><span class="ph">【講師名】</span></dd></dl></div>
+        <div class="course"><h3>数学</h3><dl><dt>担当</dt><dd><button type="button" class="t-name" data-t="t-kitano" aria-haspopup="dialog"><span class="t-nm">北野寛三</span><span class="t-hint">紹介</span></button></dd></dl></div>
+        <div class="course"><h3>英語</h3><dl><dt>担当</dt><dd>相馬健一</dd></dl></div>
+        <div class="course"><h3>地理</h3><dl><dt>担当</dt><dd><button type="button" class="t-name" data-t="t-segawa" aria-haspopup="dialog"><span class="t-nm">瀬川聡</span><span class="t-hint">紹介</span></button></dd></dl></div>
         <div class="course"><h3>世界史</h3><dl><dt>担当</dt><dd><span class="ph">【講師名】</span></dd></dl></div>
         <div class="course"><h3>古文・漢文</h3><dl><dt>担当</dt><dd><span class="ph">【講師名】</span></dd></dl></div>
         <div class="course soon"><h3>現代文</h3><dl><dt>担当</dt><dd>準備中</dd></dl></div>
@@ -254,14 +257,56 @@
   </section>
 </main>
 
+<!-- 講師紹介（講座と講師の名前を押すと開く） -->
+<dialog class="t-dialog" id="t-kitano" aria-labelledby="t-kitano-h">
+  <div class="t-card">
+    <div class="t-top"><p class="t-subj">数学</p><button type="button" class="t-close">閉じる</button></div>
+    <h2 class="t-h" id="t-kitano-h">北野寛三</h2>
+    <p class="t-role">至學舎 発起人</p>
+    <div class="t-body">
+      <p>予備校の数学講師です。全国模試のプロジェクトメンバーなどを、20年以上つとめてきました。</p>
+      <p>高校で、学び直しの授業を実践しています。</p>
+      <p>授業では、方針と考え方を示し、板書もそれに沿って進めます。きちんとした解答は、後日ファイルで渡します。それを読んでも分からなかったことに、ライブの質問の時間で答えます。</p>
+      <p>「元氣塾」の名で、不登校の子どもたちなどの支援をしています。</p>
+      <p>なみあし身体研究所のスタッフとして、身体の使い方「なみあし」も実践しています。</p>
+      <p>このページの「お助けツール」にある、自学アプリ「なっとく」と学習計画アプリ「今日の1つ」を作っています。</p>
+      <p class="t-links"><a class="more" href="https://claude.ai/artifact/Rs2jAWhJvbcxg4CV5iLCZN" target="_blank" rel="noopener">本『人はなぜ学ぶのか』（試作版）を読む</a></p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="t-dialog" id="t-segawa" aria-labelledby="t-segawa-h">
+  <div class="t-card">
+    <div class="t-top"><p class="t-subj">地理</p><button type="button" class="t-close">閉じる</button></div>
+    <h2 class="t-h" id="t-segawa-h">瀬川聡<small>せがわ すなお</small></h2>
+    <p class="t-role">河合塾 地理科講師</p>
+    <div class="t-body">
+      <p>西南学院高等学校の教諭を経て、河合塾の地理科講師になりました。高校と予備校で、40年以上教壇に立っています。</p>
+      <p>大学入学共通テスト対策から東大対策まで、幅広い授業を受け持っています。模試の作成やテキストの執筆、全国の高校の地理の先生に向けた研修や講演も行っています。</p>
+      <p>東京書籍の文部科学省検定教科書『地理総合』『地理探究』の編集協力者です。</p>
+      <p>地理は、地名や国名を覚えるだけの科目ではなく、地表で起きていることを結びつけて説明する学問だ。そう説いています。</p>
+      <h3 class="t-sub">主な著書</h3>
+      <ul class="t-books">
+        <li>『改訂版 瀬川聡の 大学入学共通テスト 地理総合、地理探究［系統地理編］超重要問題の解き方』『同［地誌編］』（KADOKAWA、2025年）</li>
+        <li>『大人の教養 面白いほどわかる地理』（KADOKAWA、2023年）</li>
+        <li>『地理用語完全解説G』（共著、河合出版）</li>
+      </ul>
+      <p>ほか多数。</p>
+      <p>大人向けに地理を語るYouTube番組「瀬川聡と伊藤彰芳のジオラジ」もあります。好きなことは、地理を教えること、バンド活動（ギター）、車、バイク、ファッション。</p>
+      <p class="t-links"><a class="more" href="https://www.youtube.com/channel/UCy8ZuGImmIiMDfhnU46ViHw" target="_blank" rel="noopener">ジオラジ（YouTube）を開く</a></p>
+      <p class="src">出典：KADOKAWA・東洋経済オンライン・HMVの著者紹介、本人の寄稿（東洋経済オンライン、2023年8月10日）、YouTube「ジオラジ」の紹介文。</p>
+    </div>
+  </div>
+</dialog>
+
 <footer class="site-foot">
   <div class="wrap">
     <b>至學舎</b>
     <dl>
       <dt>運営</dt><dd>至學舎（設立準備中）</dd>
-      <dt>代表</dt><dd><span class="ph">【代表者名】</span></dd>
-      <dt>お問い合わせ</dt><dd><span class="ph">【メールアドレス】</span></dd>
-      <dt>至學舎について</dt><dd><a href="rinen.html">理念</a>　<a href="kotoba.html">この言葉</a>　<a href="yurai.html">名前</a></dd>
+      <dt>世話人</dt><dd>北野寛三</dd>
+      <dt>お問い合わせ</dt><dd><a class="mail" href="mailto:shigakusya001@gmail.com" target="_blank" rel="noopener">shigakusya001@gmail.com</a></dd>
+      <dt>至學舎について</dt><dd><a href="rinen.html">理念</a>　<a href="kotoba.html">この言葉</a>　<a href="yurai.html">名前</a>　<a href="https://claude.ai/artifact/Rs2jAWhJvbcxg4CV5iLCZN" target="_blank" rel="noopener">本</a></dd>
       <dt>各種表記</dt><dd>特定商取引法に基づく表記・個人情報の取り扱いは、開講時に掲載します。</dd>
     </dl>
   </div>
@@ -274,6 +319,32 @@
     b.addEventListener('click',function(){
       var open=box.hidden; box.hidden=!open; b.setAttribute('aria-expanded',String(open));
     });
+  });
+})();
+</script>
+
+<script>
+/* 講師紹介：名前を押すと開き、「閉じる」・外側を押す・Escで閉じる */
+(function(){
+  var root=document.documentElement, opener=null;
+  function shut(d){
+    if(typeof d.close==='function' && d.open){ d.close(); }
+    else { d.removeAttribute('open'); root.classList.remove('t-lock'); if(opener) opener.focus(); }
+  }
+  document.querySelectorAll('button.t-name[data-t]').forEach(function(b){
+    var d=document.getElementById(b.getAttribute('data-t'));
+    if(!d) return;
+    b.addEventListener('click',function(){
+      opener=b;
+      if(typeof d.showModal==='function'){ d.showModal(); } else { d.setAttribute('open',''); }
+      root.classList.add('t-lock');
+    });
+  });
+  document.querySelectorAll('dialog.t-dialog').forEach(function(d){
+    d.addEventListener('close',function(){ root.classList.remove('t-lock'); if(opener) opener.focus(); });
+    d.addEventListener('click',function(e){ if(e.target===d) shut(d); });
+    var c=d.querySelector('.t-close');
+    if(c) c.addEventListener('click',function(){ shut(d); });
   });
 })();
 </script>
