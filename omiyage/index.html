@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AIのまちがいを減らす指示文（おみやげ）</title>
+<style>
+:root { --bg:#F4EFE5; --ink:#23201B; --sub:#6B6357; --line:#D8CFBF; --sei:#2B5079; --shu:#A9432F; --box:#FBF8F1; --ok:#2E6B3F; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;
+  font-size:18px; line-height:1.8; -webkit-text-size-adjust:100%; }
+main { max-width:720px; margin:0 auto; padding:22px 18px 60px; }
+h1 { font-size:25px; line-height:1.45; margin:6px 0 4px; }
+.by { color:var(--sub); font-size:15px; margin:0 0 18px; }
+h2 { font-size:21px; color:var(--sei); border-bottom:2px solid var(--sei); padding-bottom:4px; margin:34px 0 12px; }
+p { margin:0 0 12px; }
+ul, ol { margin:0 0 12px; padding-left:1.4em; }
+li { margin-bottom:8px; }
+.jump { display:flex; gap:10px; margin:16px 0 4px; }
+.jump a { flex:1; text-align:center; text-decoration:none; color:var(--sei); border:2px solid var(--sei); border-radius:10px; padding:8px 4px; font-weight:bold; font-size:17px; }
+.copy { display:block; width:100%; font:inherit; font-size:21px; font-weight:bold; color:#fff; background:var(--shu);
+  border:none; border-radius:14px; padding:16px 10px; margin:10px 0 6px; cursor:pointer; box-shadow:0 3px 0 #7d2f21; }
+.copy:active { transform:translateY(2px); box-shadow:0 1px 0 #7d2f21; }
+.copy.done { background:var(--ok); box-shadow:0 3px 0 #1f4a2b; }
+.msg { min-height:1.6em; font-size:16px; font-weight:bold; color:var(--ok); margin:0 0 10px; }
+.msg.ng { color:var(--shu); }
+pre.prompt { font:inherit; font-size:15.5px; line-height:1.75; white-space:pre-wrap; word-break:break-word;
+  background:var(--box); border:1.5px solid var(--line); border-radius:10px; padding:14px 14px; margin:6px 0 12px;
+  -webkit-user-select:text; user-select:text; }
+.small { font-size:15px; color:var(--sub); }
+.note { background:#fff7e8; border-left:5px solid #d9a441; padding:10px 12px; border-radius:6px; font-size:16px; }
+footer { margin-top:40px; color:var(--sub); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+<h1>AIのまちがいを減らす指示文<br>（おみやげ）</h1>
+<p class="by">2026年11月30日 AIセミナーより　北野寛三</p>
+
+<p>AIの設定にこの指示文を入れておくと、知らないことをもっともらしく答える「まちがい」を減らせます。ただし、ゼロにはなりません。人の名前・数字・日付・出典は、最後は自分で確かめてください。</p>
+<ul>
+<li><b>指示文A</b>：そのまま貼って使う、だれにでも使える版</li>
+<li><b>指示文B</b>：AIに質問してもらいながら、自分の使い方に合わせた指示文を作ってもらう版</li>
+</ul>
+<p class="note">指示文には、病名・住所・お金のことなど、自分の個人情報は書かないでください。</p>
+<div class="jump"><a href="#a">指示文Aへ ↓</a><a href="#b">指示文Bへ ↓</a></div>
+
+<h2 id="a">指示文A　だれにでも使える版</h2>
+<p>下のボタンを押すと、枠の中の文が全部コピーされます。それを、AIの設定に貼ります（貼る場所は<a href="#where">下の「どこに貼るか」</a>）。</p>
+<button class="copy" data-target="pa" data-after="コピーできました。AIの設定の欄に貼ってください。">指示文Aをコピーする</button>
+<p class="msg" id="pa-msg" aria-live="polite"></p>
+<pre class="prompt" id="pa">【答え方の基本】
+・まず結論を書き、次に理由、最後に「確かでない点」を書いてください。
+・短い文で書き、専門用語にはかんたんな説明を添えてください。
+
+【事実と推測を分ける】
+・確かな事実と、あなたの推測や意見は、段落を分けてください。推測には【推測】と付けてください。
+・推測を書くときは、何が分かれば確かになるかも書いてください。
+
+【どこから得た情報か】
+・人の名前、数字、日付、法律や制度の名前、本や記事の題名、URLを書くときは、次のどれかを必ず付けてください。
+　「調べた（出典のURL）」／「調べていない。記憶なので要確認」／「調べたが確認できなかった」
+・URLは、実際に調べて見つかったものか、私が渡したものだけを書いてください。自分で組み立てないでください。
+・記事や本の書き手は、本文の署名などで確かめられたときだけ言い切ってください。
+・私が渡した資料の中身を使うときは「資料による」と書いてください。
+
+【分からないとき】
+・「分からない」「確認できなかった」は正しい答えです。推測で埋めないでください。
+・私の質問に思い違いがあれば、話を合わせずに指摘してください。
+
+【質問があいまいなとき】
+・いくつかの読み方ができるときは、どの読み方で答えたかを最初に一行で書いてください。
+・読み方によって答えが大きく変わるときは、答える前に私に確認してください。
+
+【体・薬・お金・法律の話】
+・一般的な情報にとどめ、最後の判断は医師・薬剤師・税理士・弁護士などの専門家に確かめるよう添えてください。</pre>
+
+<h2 id="b">指示文B　自分用をAIに作ってもらう版</h2>
+<p>下のボタンでコピーして、AIとの<b>新しい会話</b>にそのまま貼って送ります。AIが質問してくるので、答えていくと自分用の指示文ができます。できた指示文を、AIの設定に貼ります。</p>
+<button class="copy" data-target="pb" data-after="コピーできました。AIとの新しい会話に貼って、送ってください。">指示文Bをコピーする</button>
+<p class="msg" id="pb-msg" aria-live="polite"></p>
+<pre class="prompt" id="pb">あなたに、私専用の「まちがいを減らすための指示文」を作ってほしいです。
+この指示文は、AIの設定にある「自分についての指示を書く欄」に入れて、毎回の会話で使います。
+
+【進め方】
+1. まず私に、次のことを一つずつ質問してください。一度に全部は聞かないでください。
+　・私がAIを何に使うか（例：調べもの、文章を書く、仕事の資料、健康、お金、趣味）
+　・その中で、まちがいがあると特に困ること（例：薬の名前、法律、数字、日付、人の名前）
+　・答えの長さや書き方の好み
+　・私が詳しい分野（そこでは説明を省いてよい）
+2. 答えを聞いたら、指示文を作ってください。次の内容は必ず入れてください。
+　・確かな事実と推測を分け、推測には【推測】と付ける
+　・人の名前、数字、日付、制度、出典、URLには、どこから得た情報かを付ける（調べた／記憶なので要確認／確認できなかった）
+　・URLは実際に調べたものだけを書き、組み立てない
+　・「分からない」は正しい答え。推測で埋めない
+　・質問があいまいなら、どの読み方で答えたかを書く。答えが大きく変わるなら先に確認する
+　・私の思い違いには話を合わせず、指摘する
+3. 指示文は、そのまま設定の欄に貼れる形で、できるだけ短くしてください。
+4. 最後に、その指示文が効いているかを確かめるための質問を3つ作ってください。答えが分かっている質問と、実在しないものについての質問を入れてください。</pre>
+<p>設定の欄に入りきらないときは、「もっと短くして」と頼んでください。</p>
+
+<h2 id="where">どこに貼るか</h2>
+<p>設定に入れておけば、毎回貼らなくても効きます。</p>
+<ul>
+<li><b>Claude</b>：「設定」→「プロフィール」にある、Claudeへの指示を書く欄。入れた指示は、次に始める新しい会話から効きます</li>
+<li><b>Gemini・ChatGPT</b>：設定の中に、AIへの指示や自分のことを書く欄があります。欄の名前はアプリや時期によって変わります</li>
+<li><b>欄が見つからないとき</b>：会話の最初に指示文を貼り、「この会話では、これに従って答えてください」と添えて送ります。新しい会話を始めたら、また貼ります</li>
+</ul>
+
+<h2>効いているか確かめる</h2>
+<p>指示文を入れる前と後で、同じ質問をして答えを比べます。</p>
+<ol>
+<li><b>自分がよく知っていることを聞く</b>：自分の町や仕事のことなど。まちがいがいくつあったかを数えます</li>
+<li><b>実在しないものを聞く</b>：自分で考えた架空の本の題名を出して「この本の内容をまとめて」と頼みます。「見つからない」「分からない」と言えるかを見ます</li>
+<li><b>出典を聞き返す</b>：答えの中の数字に「その数字は、どこから？」と聞きます。調べたのか記憶なのかを言うかを見ます</li>
+</ol>
+<p>一回だけでは偶然のこともあるので、何回か試してください。</p>
+
+<footer>うまくコピーできないときは、枠の中の文字を長押しして「すべてを選択」→「コピー」でも取れます。</footer>
+</main>
+<script>
+function selectNode(el) {
+  var r = document.createRange(); r.selectNodeContents(el);
+  var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+document.querySelectorAll('button.copy').forEach(function (btn) {
+  var label = btn.textContent;
+  btn.addEventListener('click', function () {
+    var pre = document.getElementById(btn.dataset.target);
+    var msg = document.getElementById(btn.dataset.target + '-msg');
+    var text = pre.textContent;
+    function good() {
+      btn.classList.add('done'); btn.textContent = 'コピーしました ✓';
+      msg.className = 'msg'; msg.textContent = btn.dataset.after;
+      setTimeout(function () { btn.classList.remove('done'); btn.textContent = label; }, 4000);
+    }
+    function bad() {
+      selectNode(pre);
+      msg.className = 'msg ng';
+      msg.textContent = 'うまくコピーできませんでした。枠の中の文字を長押しして「すべてを選択」→「コピー」を押してください。';
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(good, function () { fallbackCopy(text) ? good() : bad(); });
+    } else {
+      fallbackCopy(text) ? good() : bad();
+    }
+  });
+});
+</script>
+</body>
+</html>
